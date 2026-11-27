@@ -1,0 +1,5 @@
+# 48 GiB cap (scale-deep mem48); no swap
+services:
+  qdrant:
+    mem_limit: 48g
+    memswap_limit: 48g

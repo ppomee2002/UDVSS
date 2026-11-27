@@ -1,0 +1,4 @@
+services:
+  qdrant:
+    mem_limit: 110g
+    memswap_limit: 110g

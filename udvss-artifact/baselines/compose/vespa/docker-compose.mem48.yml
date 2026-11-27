@@ -1,0 +1,6 @@
+# 48 GiB memory cap for the memory-constrained 100M arm (scale-deep mem48).
+# memswap_limit == mem_limit -> no swap. cgroup v2 memory.max also counts page cache.
+services:
+  vespa:
+    mem_limit: 48g
+    memswap_limit: 48g

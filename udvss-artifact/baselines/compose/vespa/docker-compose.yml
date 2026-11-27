@@ -1,0 +1,31 @@
+# Vespa arm of the workload-generality comparison.
+#
+# Eight physical cores, the same shape as the other arms but on the other pair
+# of CCDs: 12-17 is all of CCD2 and 18,19 are two cores of CCD3, mirroring
+# 0-5 + 6,7.  36-43 (the SMT siblings of 12-19) must stay idle.
+#
+# Unlike Milvus, whose etcd/minio sat outside the cpuset, Vespa's config server
+# runs inside this container and so inside the eight cores.  It is idle during
+# search; engine_cpu_cores therefore includes it and is a slight over-count at
+# feed time, which is not a measured phase.
+name: vespa-bench
+
+services:
+  vespa:
+    container_name: vb-vespa
+    # load-bearing: vespa-start-configserver compares the LOCAL HOSTNAME against
+    # VESPA_CONFIGSERVERS and panics ("this host [<container id>] should not run a
+    # config server") when they differ.  container_name does not set the hostname.
+    hostname: vb-vespa
+    image: vespaengine/vespa:latest     # pin this once you see the version in the rows
+    cpuset: "12-19"
+    ports:
+      - "8080:8080"                     # query / document API
+      - "19071:19071"                   # config server (deploy)
+    volumes:
+      - ./volumes/vespa:/opt/vespa/var
+    environment:
+      VESPA_CONFIGSERVERS: vb-vespa
+    ulimits:
+      nofile: 262144
+      nproc: 409600

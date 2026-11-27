@@ -1,0 +1,6 @@
+# memory-constrained Milvus: same HNSW, vector field (default already true) + vector index mmap
+services:
+  standalone:
+    environment:
+      QUERYNODE_MMAP_VECTORFIELD: "true"
+      QUERYNODE_MMAP_VECTORINDEX: "true"

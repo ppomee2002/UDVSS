@@ -1,0 +1,30 @@
+# Qdrant arm of the workload-generality comparison.
+#
+# Same machine, same core budget as the Ceph and Milvus arms:
+#   crimson-osd taskset -c 0-7, smp=8   |  Milvus cpuset "0-7"  |  here cpuset "0-7"
+# The bench client runs in the dev container and is pinned to 8-11,32-35.
+# 24-31 (the SMT siblings of 0-7) must stay idle.
+#
+# Storage is the HOST disk (/dev/nvme0n1p2), not the dev container's
+# /home/dev_path -- the datasets are read by the client and pushed over gRPC.
+name: qdrant-bench
+
+services:
+  qdrant:
+    container_name: qb-qdrant
+    image: qdrant/qdrant:latest        # pin this once you see the version in the rows
+    cpuset: "0-7"
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - ./volumes/qdrant:/qdrant/storage
+    environment:
+      QDRANT__SERVICE__GRPC_PORT: "6334"
+      # Qdrant sizes its pools from the host core count, not from the cpuset,
+      # so both are set explicitly to the eight cores it actually has.
+      QDRANT__STORAGE__PERFORMANCE__MAX_SEARCH_THREADS: "8"
+      QDRANT__STORAGE__PERFORMANCE__MAX_OPTIMIZATION_THREADS: "8"
+      QDRANT__TELEMETRY_DISABLED: "true"
+    ulimits:
+      nofile: 65535

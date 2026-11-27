@@ -1,0 +1,10 @@
+{
+  "base_count": 1000000,
+  "query_count": 1000,
+  "dimension": 768,
+  "datatype": "float32",
+  "distance_metric": "euclidean",
+  "source_metric": "cosine",
+  "normalized": true,
+  "note": "VectorDBBench mirror; L2 ground truth recomputed by experiments/seastore-query-batch/scripts/convert_cohere.py"
+}

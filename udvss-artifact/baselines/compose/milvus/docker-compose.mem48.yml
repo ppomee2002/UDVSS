@@ -1,0 +1,5 @@
+# 48 GiB cap on the Milvus standalone (scale-deep mem48); etcd/minio (~0.35 GB) outside, recorded separately
+services:
+  standalone:
+    mem_limit: 48g
+    memswap_limit: 48g

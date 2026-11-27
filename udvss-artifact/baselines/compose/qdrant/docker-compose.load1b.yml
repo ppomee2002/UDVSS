@@ -1,0 +1,8 @@
+services:
+  qdrant:
+    cpuset: "0-47"
+    mem_limit: 115g
+    memswap_limit: 115g
+    restart: on-failure
+    environment:
+      QDRANT__STORAGE__PERFORMANCE__MAX_OPTIMIZATION_THREADS: "48"
